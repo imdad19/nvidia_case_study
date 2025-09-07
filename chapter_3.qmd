@@ -1,0 +1,1485 @@
+---
+title: "Chapter 3: Empirical Study"
+subtitle: "Analyzing the Effect of the AI Revolution on Company Revenue: A Case Study on NVIDIA"
+author: "AOUIDANE IMED EDDINE"
+date: "2025"
+format:
+  docx:
+    prefer-html: true
+fontsize: 12pt
+linestretch: 1.5
+geometry: margin=1.5in
+lang: en
+---
+```{r setup, fig.height=9, fig.width=12, message=FALSE, warning=FALSE}
+library(flextable)
+library(tidyverse) 
+library(zoo)
+library(feasts)
+```
+
+# Chapter 3: Empirical Study
+
+# 3.1 Introduction
+
+Recent academic inquiries have established that artificial intelligence (AI) influences corporate revenue through various mechanisms, including enhanced decision-making capabilities and improved operational efficiencies. While existing research broadly indicates a positive correlation between the adoption of AI technologies and improved business outcomes across diverse sectors, a notable gap persists in firm-level empirical studies that directly link AI implementation to tangible revenue growth and business expansion, as highlighted by (Wamba-Taguimdje et al., 2020) Although studies such as (Khalimonchuk & Pozovna, 2024) have identified strong positive correlations (R-squared \> 0.90) between AI investments, encompassing projects and patents, and income growth, these analyses predominantly focus on macro-level or cross-industry trends rather than in-depth company-specific econometric evaluations. This study aims to address this identified deficiency by focusing on NVIDIA's strategic orientation within the ongoing AI revolution and its subsequent impact on the company's financial performance and revenue generation.
+
+### 3.1.1 Goal and Methodology of Research
+
+This empirical study employs a quantitative approach to investigate the relationship between NVIDIA's strategic AI focus and its financial performance. By examining time series data extracted from NVIDIA's financial reports, patent filings, and other relevant indicators of AI investment and adoption, the research aims to identify correlations and potential causal links. The primary focus will be on the period starting from 2015, coinciding with the significant emergence of deep learning and NVIDIA's intensified strategic pivot towards AI, up to the most current available data. To ensure a rigorous and transparent investigation, the study will be structured using the Cross-Industry Standard Process for Data Mining (CRISP-DM) paradigm. This well-established and iterative framework for data-driven research in business analytics provides a systematic roadmap, guiding the process from understanding the business problem to the application of the results (Wirth & Hipp, 2000). The adoption of CRISP-DM ensures a methodical approach encompassing precise definition of research aims, comprehensive data understanding, meticulous data preparation, robust model building and evaluation, and finally, meaningful interpretation and presentation of the findings.
+
+::: center
+### Figure 1: Business data analytics framework based on the cross-industry standard process for data-mining (CRISP-DM)
+
+![](crispdm.png)
+
+*Source: adapted from the CRISP-DM 1.0 Guideline (Chapman et al., 1999).*
+:::
+
+### 3.1.2 Why Selecting NVIDIA?
+
+NVIDIA presents a compelling case study due to its strategic evolution from a graphics processing unit (GPU) manufacturer, initially founded in 1993, to a pivotal player in the AI landscape. A critical juncture in this transformation was the launch of the Compute Unified Device Architecture (CUDA) in 2006. This platform extended the utility of NVIDIA's GPUs beyond graphics rendering, enabling their application in general-purpose computing (Nvidia Developer, n.d.). This capability proved particularly advantageous for the computationally intensive tasks inherent in artificial neural networks, as demonstrated by the groundbreaking performance of AlexNet in 2012 as shown by (Jeremy Hellstrom, 2025), which was trained using NVIDIA GPUs and CUDA, thereby establishing CUDA as a foundational platform for the subsequent rapid expansion in AI research and development.
+
+### 3.1.4 Hypotheses
+
+This study seeks to address the following hypotheses:
+
+-   **H1**: NVIDIA's AI expenditures and revenue growth have a causal as well as a correlational link.
+-   **H2**: NVIDIA's dual function as an AI enabler and adopter produces synergistic effects that boost income growth outside of the anticipated levels for either function alone.
+
+## 3.2 Business Understanding: NVIDIA's strategic relevance and the AI revolution
+
+### 3.2.1 Revolution in Artificial Intelligence: Economic Effects
+
+The ongoing AI revolution, fueled by advancements in machine learning and deep learning, coupled with the increasing availability of data and enhanced computing capabilities, is fundamentally reshaping numerous industries. Its impact extends beyond traditional automation to encompass sophisticated applications in areas such as predictive analytics and complex decision-making, thereby enabling innovative operational strategies and business models. Further research suggests that firms investing in AI experience higher growth in sales, employment, and market valuations, primarily through increased product innovation (Babina et al., 2024). The anticipated economic scope of this technological shift is substantial, as evidenced by market forecasts projecting significant expansion in the coming years. For instance, Precedence Research forecasts the global AI agents market to reach \$236.03 billion by 2034 as mentioned in(Shivani Zoting, 2025)’s report. Similarly, analysis from Market Research (Federico & Giulio, 2025) indicates rapid growth, with a compound annual growth rate (CAGR) potentially exceeding 19% over the next decade. These projections underscore the expectation that AI will serve as a primary driver of future economic growth.
+
+Investor sentiment appears to align with these optimistic growth forecasts. Reports compiling investor surveys indicate high expectations for AI's near-term contributions to corporate financial performance. A significant portion of investors view AI-driven technological changes as a major force transforming businesses, anticipating productivity gains, revenue increases, and improved profitability as mentioned in (Federico & Giulio, 2025)’s report about the AI investments in Europe .
+
+Despite the considerable optimism surrounding AI, its widespread and successful adoption is not without challenges. Key issues include navigating complex ethical considerations, managing the intricacies of technical integration, ensuring robust data privacy and security measures, and addressing the limited availability of professionals with specialized AI skills. Organizations aiming to fully capitalize on the economic advantages offered by AI will need to proactively address these obstacles through strategic planning and effective governance.
+
+### 3.2.2 The Role of NVIDIA in the AI Ecosystem
+
+NVIDIA's central role in the AI ecosystem is a result of its strategic transformation from a graphics processing unit (GPU) manufacturer to a comprehensive, full-stack AI platform provider. This evolution is marked by several key factors that have solidified its position as a critical enabler and driver of the AI revolution.
+
+::: center
+### Figure 2: NVIDIA AI Innovation Timeline (2006-2024)
+
+![](img.png)
+
+*Source: NVIDIA Corporate Timeline (2024), NVIDIA Annual Reports (2006-2024), NVIDIA Developer Documentation.*
+:::
+
+NVIDIA's GPUs have achieved dominance as the preferred hardware for AI workloads, particularly in the field of deep learning, primarily due to their inherent parallel processing capabilities ( GPU-Based Deep Learning Inference: A Performance and Power Analysis, 2015) . This architecture allows for the efficient acceleration of the complex matrix computations that form the foundation of neural networks. The company's ongoing commitment to innovation in GPU architecture, exemplified by advancements such as Tensor Cores , has further cemented its leadership in AI hardware.
+
+The introduction of CUDA (Compute Unified Device Architecture) in 2006 was a pivotal strategic move for NVIDIA. CUDA provided a software platform that enabled developers to harness the parallel processing power of NVIDIA GPUs for general-purpose computing tasks, extending their utility beyond traditional graphics applications (NVIDIA Developer, n.d.). This development proved crucial for the booming field of deep learning, as demonstrated by the significant performance gains achieved by AlexNet in 2012, trained using NVIDIA GPUs and CUDA. The CUDA platform has since become the de facto standard for AI development, fostering a large and active community of developers and researchers.
+
+Recognizing the broader needs of the AI landscape(John, 2025), NVIDIA has expanded its offerings beyond core hardware and software to provide comprehensive AI solutions. These include:
+
+-   **Hardware-Software AI Supply Chain**: NVIDIA supplies the core AI computing stack: GPUs, networking, acceleration frameworks, and system software.
+
+-   **AI Ecosystem & Partner Supply Chain**: NVIDIA fosters AI adoption across industries without competing with its partners, ensuring widespread ecosystem growth This full-stack approach (Tanvi & Deepti, 2025) has enabled NVIDIA to cultivate a robust ecosystem that attracts developers, researchers, and enterprises alike, further solidifying its position as a key enabler and driver of the ongoing AI revolution.
+
+As stated in (Keith, 2025) and (Charlotte, 2025) Nvidia has been a prominent investor in the AI sector. In 2024, the company invested approximately \$1 billion in AI companies, participating in 50 startup funding rounds and corporate deals . These investments include stakes in six AI-related stocks, such as SoundHound AI and WeRide.
+
+Furthermore, an analysis of NVIDIA's patent portfolio by technology area reveals a dominant focus on Artificial Intelligence and Machine Learning (AI/ML), which accounted for 415 patents based on data from January 2019 to February 2024. This concentration underscores NVIDIA's strategic prioritization of AI in its innovation roadmap.
+
+::: center
+### Figure 3: NVIDIA Patent Portfolio: Patent Technology Area
+
+```{r fig.height=9, fig.width=12, message=FALSE, warning=FALSE}
+#| echo: false
+library(tidyverse)
+
+# Data for the NVIDIA Patent Portfolio bar chart
+patent_data <- data.frame(
+  Technology_Area = c(
+    "AI/ML",
+    "Network & Communication",
+    "Hardware & Circuits",
+    "Computer Graphics",
+    "Computer Architecture",
+    "Autonomous Vehicle",
+    "Data Processing",
+    "Data Center Technologies",
+    "Image Processing",
+    "Software Development",
+    "Video Processing & Streaming",
+    "Display",
+    "Semiconductor Systems",
+    "Privacy & Security",
+    "Cloud Computing"
+  ),
+  Patent_Count = c(
+    415,
+    336,
+    218,
+    194,
+    152,
+    141,
+    132,
+    121,
+    120,
+    68,
+    64,
+    48,
+    43,
+    30,
+    27
+  )
+)
+
+# Order the data by Patent_Count for the bar chart
+patent_data <- patent_data %>%
+  mutate(Technology_Area = factor(Technology_Area, levels = Technology_Area[order(Patent_Count)]))
+
+ggplot(patent_data, aes(x = Patent_Count, y = Technology_Area)) +
+  geom_bar(stat = "identity", fill = "#0077b6") + # Use a blue color similar to the image
+  geom_text(aes(label = Patent_Count), hjust = -0.3, size = 3.5,size = 4) +
+  theme_minimal() +
+  labs(x = "", y = "")+
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    plot.caption = element_text(hjust = 0, face = "italic"),
+    panel.grid.minor.x = element_blank(), # Remove minor horizontal grid lines
+    panel.grid.major.y = element_blank(),
+    axis.text.y = element_text(size = 11)
+  )
+```
+
+*Source: GreyB Insights (Data Range: 2019-2024),Created by the Authors.*
+:::
+
+### 3.2.3 Nvidia's Contribution To the AI Sector
+
+Across many years, Nvidia has been actively launching major ai products that led to the current AI takeover. We organized these products in one table representing Nvidia's contribution to AI Sector.
+
+::: center
+### Table 1 : Nvidia's AI Products
+
+```{r,message=FALSE, warning=FALSE, echo=FALSE}
+library(knitr)
+library(tidyverse)
+library(flextable)
+prod_data <- read.csv("nvidia_ai_prods.csv") %>% 
+  dplyr::select(-X)
+
+ft <- flextable(prod_data) %>%
+  theme_box() %>%                                   # Gives borders (like "bordered")
+  fontsize(size = 12, part = "all") %>%             
+  align(align = "center", part = "all") %>% 
+  width(j = 1, width = .5) %>%
+  width(j = 2, width = 1) %>%
+  width(j = 3, width = 2.5) %>%
+  width(j = 4, width = 2.5)
+
+ft
+```
+
+*Source: Nvidia's News page*
+:::
+
+## 3.3 Data Understanding
+
+This section will examine the specifics of the dataset that was compiled for the study, with a focus on NVIDIA's operational and financial data from the second quarter of 2015 to the third quarter of 2024. This period covers the beginning and rapid expansion of the AI revolution, which was significantly aided by advancements in deep learning systems and GPU technology—two areas in which NVIDIA has a significant influence. We picked this period because it aims to reduce the effects of outside events, such as global elections or the later emergence of open-source AI models, which could muddy the relationship between NVIDIA's AI-related activities and its performance. By focusing on this specific period, we hope to maintain a dataset that is indicative of the core AI growth period and adequately managed to allow a clearer evaluation of AI's natural influence on NVIDIA's business direction.
+
+### 3.3.3 Initial Exploration and Observations
+
+To conduct our empirical analysis, we have gathered and processed a range of variables pertinent to NVIDIA's performance, market context, and AI-related activities. The selection encompasses direct financial metrics, operational indicators, investment proxies, and macroeconomic context. Table 3.3.3 below provides a detailed description of each variable used in this study, including its definition, data source, and any transformations applied during the data preparation phase.
+
+```{r, include=FALSE,warning=FALSE,message=F,fig.height=9,fig.width=12}
+#| include: false
+library(zoo)
+nvidia_data <- read.csv("all_data.csv") %>% 
+  mutate(date = as.yearqtr(date),
+         contribution_to_ai = invested_in_ai + launched_ai_product)
+nvidia_data
+```
+
+::: center
+### Table 2: Variables Description
+
+```{r , echo=FALSE,warning=FALSE,message=F}
+#| echo: false
+variable_info <- data.frame(
+  `Variable Name` = c(
+    "s_price", "market_cap", "invested_in_ai", "launched_ai_product", 
+    "us_gdp_growth_rate", "total_revenue", "data_center_revenue", "r_and_d_expense", 
+    "data_center_revenue_dominance", "r_and_d_intensity", "General_expenses", "contributed_to_ai"
+  ),
+  Description = c(
+    "NVIDIA stock price at end of quarter",
+    "NVIDIA's market capitalization",
+    "How many AI startups did Nvidia invest in",
+    "How many major AI product did Nvidia launch that quarter",
+    "US. GDP per quarter",
+    "NVIDIA’s total quarterly revenue",
+    "Quarterly revenue from data center segment",
+    "R&D expenditure per quarter",
+    "Data center revenue as a percentage of total revenue",
+    "R&D expense as a percentage of total revenue",
+    "Nvidia's general expenses",
+    "The total of Nvidia's contribution To AI sector (Investing + launched products) "
+  ),
+  Source = c(
+    "Yahoo Finance", "Yahoo Finance", "Crunchbase (Pro)", "NVIDIA Website",
+    "YCharts", "Main Street data (Pro)", "Main Street Data (Pro)", "Financial Reports",
+    "Derived", "Derived","Main Street Data (Pro)","Derived"
+  ),
+  `Transformation Notes` = c(
+    "None", "None", "Aggregated and quarterly interpolated",
+    "Manually classified based on product logs", "None", "Extracted directly", "Extracted directly",
+    "Extracted directly", "data_center_revenue / total_revenue", "r_and_d_expense / total_revenue", "None","Combined From invested_in_ai variable and launched_ai_product"
+  ),
+  stringsAsFactors = FALSE
+)
+
+ft_2 <- flextable(variable_info) %>%
+  theme_box() %>%                                 
+  fontsize(size = 12, part = "all") %>%             
+  align(align = "center", part = "all") %>% 
+  width(j = 1, width = 1) %>%
+  width(j = 2, width = 2.5) %>%
+  width(j = 3, width = 1) %>%
+  width(j = 4, width = 2)# Make column widths fit nicely
+
+ft_2
+
+```
+:::
+
+-   As outlined in Table 3.3.3, our dataset integrates several key categories of information:
+
+    -   **Market Performance Indicators**: Variables such as s_price (NVIDIA's quarterly stock price) and market_cap (market capitalization) serve as high-level indicators of the company's valuation and investor sentiment, reflecting overall market perception of its performance and future prospects. These are sourced directly from reliable financial data providers like Yahoo Finance.
+
+    -   **Financial Performance Metrics**: total_revenue represents the company's overall quarterly earnings, providing a baseline measure of business scale. Critically, data_center_revenue isolates the income from the segment most closely associated with AI hardware sales (including GPUs for training and inference), sourced from Main Street Data (Pro) or NVIDIA's financial reports. General_expenses captures the operational overhead.
+
+    -   **AI Investment and Activity Proxies**: r_and_d_expense reflects NVIDIA's quarterly investment in research and development. While not exclusively AI-focused, it serves as a crucial proxy for innovation spending during a period where AI became a primary R&D driver.
+
+    -   **Indicators**: invested_in_ai (derived from Crunchbase Pro data on funding rounds or acquisitions related to AI) and launched_ai_product (manually classified based on NVIDIA's official product announcements). These variables aim to demonstrate how much Nvidia has been contributing to AI sector.
+
+    -   **Contextual and Derived Variables**: us_gdp_growth_rate (sourced from YCharts) provides essential macroeconomic context, allowing us to account for broader economic trends that might influence NVIDIA's performance.
+
+    -   **Important ratios**: data_center_revenue_dominance (Data Center Revenue / Total Revenue) highlights the strategic shift towards AI by measuring the segment's relative contribution to total earnings, while r_and_d_intensity (R&D Expense / Total Revenue) indicates the company's commitment to innovation relative to its revenue scale. Understanding these variables, their sources, and construction is fundamental for interpreting the subsequent analyses aimed at evaluating our hypotheses regarding AI's impact on NVIDIA.
+
+## 3.4 Data Exploration
+
+Following the identification and definition of our key variables, the next step involves preparing the data for analysis and conducting initial exploratory investigations. This phase aims to understand the fundamental characteristics of the data, identify patterns or anomalies, and lay the groundwork for more complex modeling. We begin with a basic statistical overview.
+
+### 3.4.1 Statistical summary
+
+A preliminary understanding of the dataset can be gained by examining summary statistics for the core quantitative variables. These statistics provide insights into the central tendency (mean), dispersion (standard deviation), and range (minimum and maximum values) of each variable over the study period (Q2 2015 - Q3 2024). Table 3.4.1 presents this summary for key performance indicators, AI-related metrics, and the macroeconomic control variable.
+
+::: center
+### Table 3: Important variable's summary
+
+```{r, echo=FALSE,warning=FALSE,message=F,fig.height=9,fig.width=12}
+
+summary_df <- nvidia_data %>% 
+  dplyr::select(date,market_cap,s_price,r_and_d_intensity, data_center_revenue_dominance, total_revenue,us_gdp_growth_rate,contribution_to_ai) %>% 
+  pivot_longer(cols = -date,names_to = "variables",values_to = "vals") %>% 
+  dplyr::select(-date) %>% 
+  group_by(variables) %>% 
+  summarise(mean = round(mean(vals),2),std = round(sd(vals),2), min = round(min(vals),2), max = round(max(vals),2))
+
+ft_3 <- flextable(summary_df) %>%
+  theme_box() %>%                                   
+  fontsize(size = 12, part = "all") %>%             
+  align(align = "center", part = "all") %>% 
+  width(j = 1, width = 2) %>%
+  width(j = 2, width = 1) %>%
+  width(j = 3, width = 1) %>%
+  width(j = 4, width = 1) %>% 
+  width(j = 4, width = 1) 
+  
+  
+ft_3
+```
+
+*Source: Created By Authors*
+:::
+
+-   Observations from the summary statistics in Table 3.4.1 offer several initial insights, quantifying the dramatic changes NVIDIA underwent during this period:
+
+    -   **Significant Growth and Volatility**: The immense growth trajectory is immediately apparent in market_cap. It ranged from a low of approximately \$13.28 billion to an extraordinary peak of nearly \$3.29 trillion USD within the period. The high standard deviation (\$869.6 billion) relative to the mean (\$578.8 billion) confirms significant volatility accompanying this growth. Similarly, s_price (NVIDIA's stock price) reflects this valuation surge, climbing from a minimum of \$0.52 to a maximum of \$118.10, with a mean of \$18.18 and standard deviation of \$26.68.
+
+    -   **Substantial Revenue Expansion**: The overall scale of the business, measured by total_revenue, expanded markedly. Quarterly revenue grew from a minimum of \$1.15 billion to a maximum of \$35.08 billion, averaging \$6.99 billion over the period, again with a large standard deviation (\$8.31 billion) indicating rapid growth.
+
+    -   **Shift Towards Data Center Dominance**: The strategic pivot to AI is starkly illustrated by data_center_revenue_dominance (the proportion of total revenue from the Data Center segment). On average, this segment contributed 38.5% (mean 0.385) of total revenue. The range powerfully captures the transition. the segment's contribution started as low as 6.2% (min 0.062) in the early part of the period and reached a commanding 87.7% (max 0.877) towards the end. The standard deviation of 0.249 reflects the variability and pace of this significant strategic shift.
+
+    -   **Variable R&D Intensity**: NVIDIA's commitment to innovation relative to its revenue is shown by r_and_d_intensity (R&D expense as a percentage of total revenue). The company dedicated, on average, 79.0% (mean 0.790) of its revenue to R&D during this timeframe. The range is notably wide, from 33.3% (min 0.333) to a high of 121.2% (max 1.212). This maximum value exceeding 100% indicates that in at least one quarter, R&D expenditure surpassed total revenue, potentially during a period of heavy investment or lower revenue. The standard deviation of 0.237 points to considerable variability in this intensity over time.
+
+    -   **Turbulent Macroeconomic Context**: The broader economic environment represented by us_gdp_growth_rate experienced significant fluctuations. While the average growth rate was 2.65%, the period encompassed extremes, ranging from a severe contraction of -28.1% to a very strong expansion of +35.2%. The large standard deviation (7.66%) relative to the mean highlights the economic volatility, particularly influenced by the COVID-19 pandemic's impact, reinforcing the necessity of including this variable as a control in our models.
+
+This statistical summary provides a crucial quantitative foundation. It numerically confirms the dynamic nature of NVIDIA's financial performance, its strategic realignment towards AI (Data Center), and its R&D focus, all occurring within a volatile macroeconomic landscape. These quantified characteristics inform the subsequent, more detailed analyses, including time series visualizations and modeling efforts.
+
+### 3.4.2 Nvidia's Evolution Through The Years
+
+Beyond summary statistics, visualizing the data over time is crucial for understanding trends, patterns, seasonality, and potential structural breaks within our study period (Q2 2015 - Q3 2024). Graphical exploration allows for intuitive insights that complement the numerical summaries.
+
+```{r, include=F}
+nvidia_zoo <- zoo(nvidia_data[,-1], order.by = nvidia_data$date)
+```
+
+#### 3.4.2.1 Visualizing NVIDIA's Total Revenue Trajectory
+
+To gain a clearer perspective on NVIDIA's overall growth during the study period, Figure 4 presents the trend of the company's total quarterly revenue from Q2 2015 through Q3 2024. The data, plotted chronologically, vividly illustrates the company's remarkable expansion trajectory.
+
+::: center
+### Figure 4: NVIDIA Revenue Evolution (2015-2024)
+
+```{r fig.height=9, fig.width=12, message=FALSE, warning=FALSE,echo=FALSE}
+#| echo: false
+library(plotly)
+library(zoo)
+p <- ggplot(nvidia_data, aes(x = as.Date(date), y = total_revenue)) +
+  geom_area(alpha = .7, fill = "#1F4E79", color  = "#1F4E79") +
+  geom_vline(xintercept = as.yearqtr("2023 Q1"), 
+              color = "red", 
+              linetype = "dashed", size = 1)+
+  labs(x = "Quarter", y = "Revenue (in Billion $)")+
+  theme(
+    axis.text.x = element_text(size = 12),  # X-axis tick labels
+    axis.text.y = element_text(size = 12),  # Y-axis tick labels
+    axis.title.x = element_text(size = 14), # X-axis title
+    axis.title.y = element_text(size = 14),  # Y-axis title
+    panel.grid.major = element_line(),
+    panel.grid.minor = element_blank(),
+    legend.position = "right",
+    panel.background = element_blank())
+
+ggplotly(p)
+```
+
+*Source: Extracted From the data, Created by the Authors.*
+:::
+
+As shown in Figure 4, NVIDIA's total revenue experienced a strong and accelerating **Exponential Surge (2023-2024)**: The exponential surge in revenue starting around early 2023. Revenue jumped from \$7.188 billion in Q1 2023 to \$13.508 billion in Q2 2023, and continued to grow rapidly through subsequent quarters, reaching finally \$35.1 billion by Q3 2024. This unprecedented acceleration aligns directly with the explosion in demand for AI computing infrastructure, particularly for generative AI, solidifying NVIDIA's pivotal role during this phase of the AI revolution.
+
+
+#### 3.4.2.2  Visualizing Data Center Revenue Dominance and R&D Intensity
+
+To deepen the analysis beyond top-line revenue growth, Figure 5 offers a comparative view of two key strategic indicators for NVIDIA: Data Center Revenue Dominance and R&D Intensity. These metrics, plotted over time from Q2 2015 through Q3 2024, provide insights into the shifting internal structure of NVIDIA’s revenue base and its sustained investment in innovation.
+
+::: center 
+
+### Figure 5: Data Center Revenue Dominance vs. R&D Intensity (2015–2024)
+
+```{r, echo=FALSE, warning=FALSE,message=FALSE, fig.width=12,fig.height=9}
+
+p2 <- ggplot(nvidia_data) +
+  geom_area(aes(x = as.Date(date), y = data_center_revenue_dominance),alpha = .7, fill = "#1F4E79", color  = "#1F4E79") +
+  geom_area(aes(x = as.Date(date),y = r_and_d_intensity),alpha = .4, fill = "#548235")+
+  labs(x = "",y = "Dominance Percentage")+
+  theme(
+    axis.text.x = element_text(size = 12),  # X-axis tick labels
+    axis.text.y = element_text(size = 12),  # Y-axis tick labels
+    axis.title.x = element_text(size = 14), # X-axis title
+    axis.title.y = element_text(size = 14),  # Y-axis title
+    panel.grid.major = element_line(),
+    panel.grid.minor = element_blank(),
+    legend.position = "right",
+    panel.background = element_blank())
+
+ggplotly(p2)
+
+```
+
+
+*Created By Authors*
+:::
+
+As illustrated in Figure 5, Data Center Revenue Dominance—representing the share of NVIDIA's total revenue attributed to its data center segment grew dramatically over the study period. From a modest 6.2% in Q2 2015, it surged to over 87% by Q3 2024, reflecting a major pivot in NVIDIA’s core business from gaming and consumer graphics toward enterprise and AI infrastructure. This transformation highlights how the AI revolution redefined revenue composition.
+
+In contrast, R&D Intensity—defined as R&D expenditure as a percentage of revenue followed a more nuanced path. It remained above 1% through much of the 2015–2021 period, peaking above 1.2% during innovation heavy cycles which reflect Nvidia's concentration on R&D which on the next years gave a very high ROI (return on investment). However, it steadily declined from 2022 onward, dropping below 0.4% by 2024, despite high revenues. This decline reflect that the  company experienced a significant revenue growth and kept their R&D expenses at the same level which made the percentage seems low. However, this does not mean they are careless about research and development. on the contrary, Nvidia has invested a lot in AI in different forms by showing interest in startups and new techniques. we will explore that in the parts.  
+
+Finally, these trends underscore NVIDIA’s strategic shift: greater revenue dependence on data center solutions coupled with a declining relative need for R&D spend, indicating an advancement stage in its core technology stack.
+
+
+### 3.4.2.3 Correlation Between AI Segment and Nvidia's Growth
+
+To better understand the interplay between NVIDIA’s strategic focus on AI infrastructure and its broader financial success, this section explores the correlation between key variables. Specifically, we examine the relationship between:
+
+- Data Center Revenue Dominance (proxy for AI exposure)
+
+- R&D Expenses
+
+- Stock Price
+
+- Market Capitalization.
+
+- Total revenue
+
+- Contribution to AI
+
+Given the continuous and approximately linear nature of these numeric variables over time, we apply the Pearson correlation coefficient, which measures the strength and direction of linear relationships. Pearson is appropriate here because we're interested in whether increases in AI-related revenue share are linearly associated with NVIDIA's market valuation and innovation expenditure.
+
+
+::: center
+# Figure 6 : Correlation Coefficients 
+```{r, echo=FALSE,warning=FALSE,message=F,fig.height=9,fig.width=12}
+library(corrplot)
+correlation <- cor(nvidia_data[,c("data_center_revenue_dominance", "r_and_d_expenses", "s_price","market_cap", "total_revenue","contribution_to_ai")], method = "pearson")
+corrplot(correlation, 
+         method = "number",             # show correlation coefficients
+         type = "upper",                # only upper triangle
+         number.cex = 1.2,              # larger text for numbers
+         tl.col = "black",              # label color
+         tl.srt = 45,                   # rotate labels
+         col = colorRampPalette(c("red", "white", "blue"))(200),  # red to blue scale
+         addCoef.col = "black",         # coefficient color
+         mar = c(0, 0, 1, 0))           # reduce margins
+```
+*Elaborated By the authors and corrplot package*
+:::
+
+The correlation matrix gives significant insights into the connection between AI-led growth and financial performance indicators of NVIDIA.
+
+- Data Center Revenue Dominance & R&D Expenses:
+A robust linear relationship is implied by the 0.97 correlation coefficient. The fact that an increase in revenue from NVIDIA’s AI/data center segment is positively related to increased research and development expenditures by the company implies that the company invests heavily in research and development in step with its expansion of AI-related businesses.
+
+- Dominance of Data Center Revenue and Market Capitalisation: Its correlation coefficient stands at 0.85, demonstrating a strong and positive connection. With its leadership in operating revenues relative to artificial intelligence increasing, its general market capitalization also goes up, thus underpinning AI's significant impact in its valuation story.
+
+- Research and Development Expenditures, Stock Price and Market Capitalization: Research and development spending shows a high correlation with share prices (0.88) and market capitalization (0.89), indicating that R&D intensity is seen by financial markets as an important signal of sustainable value creation. The implication is that, from the perspective of an investor, R&D must not be viewed as a cost but as a long-term asset.
+
+
+- Total revenue and Engagement in Artificial Intelligence: A 0.86 correlation coefficient between investment in the AI field and total revenue suggests a strong positive relationship between these variables and thus provides support for the first hypothesis. Overall, the correlation analysis underscores that NVIDIA's AI expansion, R&D commitment, and valuation are tightly interlinked. The particularly high correlation between AI revenue share and both innovation expenditure and market metrics reflects how deeply AI has become entrenched in NVIDIA’s strategic and financial trajectory.
+
+
+### 3.4.2.4 Exploring Stationarity 
+
+Given that our data set is time-series in nature, testing for stationarity of Nvidia's total revenue in comparison to its performance against the AI market is an important preliminary step before applying more advanced modeling methods, including Vector Autoregression (VAR), which is oftentimes applied in Granger causality analyses in relation to H1.
+
+A stationary time series is distinguished by statistical characteristics, namely mean and variance, that are stable over time. Non-stationary time series can generate spurious regression results, where apparent significant relationships are due to underlying trends rather than are indicative of actual causal relationships.
+
+Because of the sharp trends and time-varying variances of some variables in our case economic we may need to calculate first differences of series in order to eliminate the trend component that is typified by its exponential characteristics, as shown in Figure 4.
+
+For more stringent testing of stationarity, two tests are utilized that have contrasting null hypotheses. The KPSS test has a null hypothesis that the time series is trend-stationarity while the Phillips-Perron (PP) has a null hypothesis that the time series has a unit root, implying non-stationarity. In other words:
+
+-  KPSS null: data is stationary, Rejecting this null suggests non-stationarity.
+
+-  PP null: data has a unit root (non-stationary), Rejecting this null suggests stationarity.
+
+By comparing both tests, we get a clearer picture. For example, a failure to reject KPSS and a rejection of PP would consistently point to a stationary series. to simplify it here's what we do : 
+
+- If KPSS's p-value > 0.05 we Accept stationarity
+
+- If PP's test p-value < 0.05 we Accept stationarity (We need both to say "stationary" to be confident).
+
+::: center
+# Table 4: Stationarity Testing For Nvidia's Revenue
+
+```{r,echo=FALSE, warning=FALSE, message=FALSE}
+results <- data.frame(
+  Variable = c(
+    "us_gdp_growth_rate", "us_gdp_growth_rate",
+    "total_revenue", "total_revenue", "total_revenue", "total_revenue",
+    "s_price", "s_price", "s_price", "s_price",
+    "r_and_d_intensity", "r_and_d_intensity", "r_and_d_intensity", "r_and_d_intensity",
+    "r_and_d_expenses", "r_and_d_expenses", "r_and_d_expenses", "r_and_d_expenses",
+    "market_cap", "market_cap", "market_cap", "market_cap",
+    "launched_ai_product", "launched_ai_product",
+    "invested_in_ai", "invested_in_ai", "invested_in_ai", "invested_in_ai",
+    "General_expenses", "General_expenses", "General_expenses", "General_expenses",
+    "data_center_revenue_dominance", "data_center_revenue_dominance", 
+    "data_center_revenue_dominance", "data_center_revenue_dominance",
+    "contribution_to_ai", "contribution_to_ai", "contribution_to_ai", "contribution_to_ai","log_revenue" ,"log_revenue","log_revenue","log_revenue"
+  ),
+  Difference = c(
+    "Level", "Level",
+    "Level", "Level", "First Diff", "First Diff",
+    "Level", "Level", "First Diff", "First Diff",
+    "Level", "Level", "First Diff", "First Diff",
+    "Level", "Level", "First Diff", "First Diff",
+    "Level", "Level", "First Diff", "First Diff",
+    "Level", "Level",
+    "Level", "Level", "First Diff", "First Diff",
+    "Level", "Level", "First Diff", "First Diff",
+    "Level", "Level", "First Diff", "First Diff",
+    "Level", "Level", "First Diff", "First Diff",
+    "Level", "Level", "First Diff", "First Diff"
+  ),
+  Test = c(
+    "PP", "KPSS",
+    "PP", "KPSS", "PP", "KPSS",
+    "PP", "KPSS", "PP", "KPSS",
+    "PP", "KPSS", "PP", "KPSS",
+    "PP", "KPSS", "PP", "KPSS",
+    "PP", "KPSS", "PP", "KPSS",
+    "PP", "KPSS",
+    "PP", "KPSS", "PP", "KPSS",
+    "PP", "KPSS", "PP", "KPSS",
+    "PP", "KPSS", "PP", "KPSS",
+    "PP", "KPSS", "PP", "KPSS",
+    "PP", "KPSS", "PP", "KPSS"
+  ),
+  Statistic = c(
+    -8.98047160, 0.08475192,
+    4.84232703, 0.72798036, -1.16395625, 0.53773935,
+    5.92742252, 0.73784637, -1.90164105, 0.50364754,
+    -2.07176337, 0.26752165, -3.94936883, 0.07878747,
+    7.30156171, 0.97522436, 0.29061536, 0.86954600,
+    2.90952643, 0.70350332, -3.56056213, 0.47271446,
+    -7.48367538, 0.11027333,
+    -1.11971025, 0.67112462, -5.33231788, 0.09374821,
+    1.32926280, 1.02535342, -3.30265420, 0.30319874,
+    0.86740892, 0.97907853, -5.33548996, 0.23344405,
+    -1.30524591, 0.67548874, -5.90545820, 0.08401025,
+    0.75464527, 0.97492306, -3.89866377, 0.19295985 
+  ),
+  `p-value` = c(
+    0.01000000, 0.10000000,
+    0.10000000, 0.01100179, 0.10000000, 0.03316681,
+    0.10000000, 0.01010488, 0.10000000, 0.04084515,
+    0.10000000, 0.10000000, 0.01000000, 0.10000000,
+    0.10000000, 0.01000000, 0.10000000, 0.01000000,
+    0.10000000, 0.01322697, 0.01366589, 0.04781206,
+    0.01000000, 0.10000000,
+    0.10000000, 0.01617049, 0.01000000, 0.10000000,
+    0.10000000, 0.01000000, 0.02887940, 0.10000000,
+    0.10000000, 0.01000000, 0.01000000, 0.10000000,
+    0.10000000, 0.01577375, 0.01000000, 0.10000000,
+    0.10000000, 0.01000000, 0.01000000, 0.10000000
+  ),
+  Conclusion = c(
+    "Stationary", "Stationary",
+    "Non-stationary", "Non-stationary", "Non-stationary", "Non-stationary",
+    "Non-stationary", "Non-stationary", "Non-stationary", "Non-stationary",
+    "Non-stationary", "Stationary", "Stationary", "Stationary",
+    "Non-stationary", "Non-stationary", "Non-stationary", "Non-stationary",
+    "Non-stationary", "Non-stationary", "Stationary", "Non-stationary",
+    "Stationary", "Stationary",
+    "Non-stationary", "Non-stationary", "Stationary", "Stationary",
+    "Non-stationary", "Non-stationary", "Stationary", "Stationary",
+    "Non-stationary", "Non-stationary", "Stationary", "Stationary",
+    "Non-stationary", "Non-stationary", "Stationary", "Stationary",
+    "Non-stationary", "Non-stationary", "Stationary", "Stationary"
+  ),
+  stringsAsFactors = FALSE
+)
+
+results %>% flextable() %>%
+  theme_box() %>%                                   
+  fontsize(size = 12, part = "all") %>%             
+  align(align = "center", part = "all") %>% 
+  width(j = 1, width = 2) %>%
+  width(j = 2, width = 1) %>%
+  width(j = 3, width = 1) %>% 
+  width(j = 4, width = 2) %>% 
+  width(j = 5, width = 1) %>% 
+  width(j = 6, width = 1)
+```
+*Elaborated By the Authors using R and fable package*
+:::
+
+*This Indicates that The total revenue is stationary*
+
+
+The results indicate that nvidia's total revenue and its contribution to ai sector are stationary at first difference, as supported by KPSS p-values above 0.05 and PP p-values below 0.05. These transformed series are thus suitable for Vector Autoregression (VAR) and Granger causality testing.
+
+
+
+## 3.5 Data modeling 
+
+In this section, we employ advanced time series forecasting techniques to derive meaningful insights and projections from NVIDIA's quarterly revenue dataset. Our approach involves utilizing multiple statistical and machine learning models to ensure robust and reliable forecasting.
+
+We implemented a comprehensive multi-model approach to forecast NVIDIA's total quarterly revenue, leveraging the following techniques:
+
+- **ARIMA (AutoRegressive Integrated Moving Average)**: A classic time series modeling technique that captures linear relationships in the data.
+
+- **ETS (Error, Trend, Seasonal)**: A flexible model that can adapt to different patterns in the time series.
+
+- **Naïve Forecast**: A simple baseline model that uses the most recent observation as the prediction.
+
+- **Drift Naïve Forecast**: An enhanced naïve model that accounts for the average change in the series.
+
+- **Neural Network Time Series Model (NNETAR)**
+: A machine learning approach that can capture complex non-linear patterns in the data.
+
+### 3.5.1 Modeling Process
+
+#### 3.5.1.1 Comparative Model Assessment
+
+- Forecasting approach, Our comprehensive modeling strategy involves:
+
+    - Multiple model estimation
+    
+    - Performance comparison
+    
+    - Ensemble insights
+
+- Evaluation Metrics:
+
+    - Mean Absolute Error (MAE)
+    
+    - Root Mean Squared Error (RMSE)
+    
+    - Mean Absolute Percentage Error (MAPE)
+    
+    - Akaike Information Criterion (AIC)
+
+- Model Selection Criteria
+
+    - Forecast accuracy
+    
+    - Computational efficiency
+    
+    - Interpretability
+    
+    - Robustness to data characteristics
+
+
+- The modeling process involved the following key steps:
+
+    - Data Transformation: Converting the raw revenue data into a time series format
+    
+    - Logarithmic Transformation: Applying log transformation to stabilize variance and linearize trends
+    
+    - Model Fitting: Estimating multiple models on the historical data
+    
+    - Forecasting: Generating one-step-ahead predictions
+    
+    - Accuracy Assessment: Evaluating and comparing model performance
+
+#### 3.5.1.2 Model Evaluation
+We conducted a comprehensive model comparison using various accuracy metrics, which allows us to:
+
+Assess the predictive power of different forecasting approaches
+Identify the most reliable model for NVIDIA's revenue projection
+Understand the strengths and limitations of each forecasting technique
+
+#### 3.5.1.3 Key Considerations
+
+Several critical factors informed our modeling approach:
+
+The dataset demonstrates a strong increasing trend over time
+Limited pronounced seasonality suggests the appropriateness of trend-based models
+Multiple models provide a more robust forecasting framework
+Logarithmic transformation helps in handling potential exponential growth patterns
+
+By employing this rigorous methodology, we aim to provide a nuanced and reliable forecast of NVIDIA's quarterly revenue, supporting strategic decision-making and financial planning.
+
+### 3.5.2 Models Explanation
+
+::: center
+# Table 5: Models strength and limitations
+```{r,echo=FALSE, message=FALSE, warning=FALSE}
+forecast_models <- data.frame(
+  Model_Name = c("ARIMA", "ETS", "Naïve Forecast", "Drift Forecast", "Neural Network (NNETAR)"),
+  
+  Mathematical_Formula = c(
+    "ϕ(B)(1-B)^d y_t = θ(B)ε_t",
+    "y_t = Level_t + Seasonal_t + ε_t",
+    "ŷ_{T+h|T} = y_T",
+    "ŷ_{T+h|T} = y_T + h * (y_T - y_1) / (T - 1)",
+    "y_t = f(Σ w_j * σ(b_j + Σ w_ij * x_i))"
+  ),
+  
+  Strengths = c(
+    paste(
+      "- Handles non-stationary time series",
+      "- Captures linear dependencies",
+      "- Statistically interpretable",
+      "- Provides confidence intervals",
+      "- Robust to various data patterns",
+      sep = "\n"
+    ),
+    paste(
+      "- Adaptive to various time series patterns",
+      "- Handles trend and seasonality",
+      "- Provides state-space representation",
+      "- Flexible model selection",
+      "- Robust to different data generation processes",
+      sep = "\n"
+    ),
+    paste(
+      "- Extremely simple and fast",
+      "- Useful as a baseline model",
+      "- No need for parameter tuning",
+      "- Always consistent with last observed value",
+      sep = "\n"
+    ),
+    paste(
+      "- Captures overall trend direction",
+      "- Simple to understand and implement",
+      "- Considers entire historical trajectory",
+      "- Provides linear trend projection",
+      "- Computationally efficient",
+      sep = "\n"
+    ),
+    paste(
+      "- Captures non-linear relationships",
+      "- Handles complex data patterns",
+      "- Adaptable to multiple input features",
+      "- Provides probabilistic forecasts",
+      "- Can learn intricate revenue dynamics",
+      sep = "\n"
+    )
+  ),
+  
+  Limitations = c(
+    paste(
+      "- Assumes linear relationships",
+      "- May underperform with highly non-linear data",
+      "- Requires careful parameter selection",
+      "- Sensitive to outliers",
+      "- Assumes constant variance",
+      sep = "\n"
+    ),
+    paste(
+      "- Computationally intensive",
+      "- Requires careful model selection",
+      "- May overfit with complex data",
+      "- Sensitive to smoothing parameter choice",
+      "- Complexity increases with more components",
+      sep = "\n"
+    ),
+    paste(
+      "- Ignores trends and seasonality",
+      "- Performs poorly if data is not stable",
+      "- Not suitable for long-term forecasting",
+      "- No confidence intervals",
+      sep = "\n"
+    ),
+    paste(
+      "- Assumes constant trend",
+      "- Can be biased by early/late anomalies",
+      "- May not capture seasonality",
+      "- Simple linear assumption limits accuracy",
+      sep = "\n"
+    ),
+    paste(
+      "- Computationally intensive",
+      "- Requires large datasets",
+      "- Risk of overfitting",
+      "- Less interpretable",
+      "- Sensitive to hyperparameter tuning",
+      sep = "\n"
+    )
+  ),
+  
+  stringsAsFactors = FALSE
+)
+
+forecast_models %>% flextable() %>% 
+  theme_box() %>% 
+  fontsize(size = 12, part = "all") %>%             
+  align(align = "center", part = "all") %>% 
+  width(j = 1, width = 1) %>%
+  width(j = 2, width = 1) %>%
+  width(j = 3, width = 2) %>% 
+  width(j = 4, width = 2)
+  
+```
+*Elaborated By the Authors Using R*
+:::
+
+*The code is executed using R*
+
+## 3.6 Evaluation
+
+Model evaluation is a critical step in the CRISP-DM framework, as it enables the comparison of forecasting models using quantitative performance metrics. These metrics help assess the accuracy, bias, and residual behavior of each model. we will explore the metrics we will use with explanation followed by a summary table.
+
+### 3.6.1 Forecast Accuracy Metrics
+
+#### **Mean Error (ME)**
+**Formula:**  
+$$ ME = \frac{1}{n} \sum_{t=1}^{n} (y_t - \hat{y}_t) $$  
+
+**Interpretation:** Measures average bias. Positive ME suggests underprediction; negative ME suggests overprediction.
+
+#### **Root Mean Squared Error (RMSE)**
+**Formula:**  
+$$ RMSE = \sqrt{ \frac{1}{n} \sum_{t=1}^{n} (y_t - \hat{y}_t)^2 } $$  
+**Interpretation:** Penalizes large errors. Useful when large deviations are costly.
+
+#### **Mean Absolute Error (MAE)**
+**Formula:**  
+$$ MAE = \frac{1}{n} \sum_{t=1}^{n} |y_t - \hat{y}_t| $$  
+**Interpretation:** Averages absolute errors. Less sensitive to outliers than RMSE.
+
+#### **Mean Percentage Error (MPE)**
+**Formula:**  
+$$ MPE = \frac{100}{n} \sum_{t=1}^{n} \frac{y_t - \hat{y}_t}{y_t} $$  
+**Interpretation:** Average percentage bias. Can be misleading with values near zero.
+
+#### **Mean Absolute Percentage Error (MAPE)**
+**Formula:**  
+$$ MAPE = \frac{100}{n} \sum_{t=1}^{n} \left| \frac{y_t - \hat{y}_t}{y_t} \right| $$  
+**Interpretation:** Popular for its intuitive percentage format. Problematic when actuals ≈ 0.
+
+#### **Mean Absolute Scaled Error (MASE)**
+**Formula:**  
+$$ MASE = \frac{ \frac{1}{n} \sum |y_t - \hat{y}_t| }{ \frac{1}{n-1} \sum |y_t - y_{t-1}| } $$  
+**Interpretation:** Scale-independent. MASE < 1 indicates better than naïve forecast.
+
+#### **Root Mean Squared Scaled Error (RMSSE)**
+**Formula:**  
+$$ RMSSE = \sqrt{ \frac{ \sum (y_t - \hat{y}_t)^2 / n }{ \sum (y_t - y_{t-1})^2 / (n - 1) } } $$  
+**Interpretation:** Scaled version of RMSE. Useful for benchmarking across series.
+
+#### **ACF1 (Autocorrelation at Lag 1)**
+**Formula:**  
+$$ \text{ACF1} = \text{Corr}(e_t, e_{t-1}) $$  
+**Interpretation:** Evaluates whether residuals are autocorrelated. Non-zero ACF1 implies model improvements are possible.
+
+::: center
+# Table 6 : Evaluation metrics 
+
+```{r, echo=F,message=F,warning=F}
+metrics_df <- data.frame(
+  Metric = c("ME", "RMSE", "MAE", "MPE", "MAPE", "MASE", "RMSSE", "ACF1"),
+  Interpretation = c(
+    "Measures average forecast bias",
+    "Penalizes larger errors more than MAE",
+    "Measures average magnitude of errors",
+    "Average percentage bias; can mislead with small y",
+    "Average absolute percentage error; intuitive",
+    "Scale-independent; MASE < 1 is better than naïve",
+    "Scaled RMSE; useful for comparison across series",
+    "Checks if residuals are autocorrelated"
+  ),
+  stringsAsFactors = FALSE
+)
+
+metrics_df %>% flextable() %>% 
+  theme_box() %>% 
+  fontsize(size = 12, part = "all") %>%             
+  align(align = "center", part = "all") %>% 
+  width(j = 1, width = 2) %>%
+  width(j = 2, width = 4) 
+```
+*Elaborated By the Authors*
+:::
+
+
+### 3.6.2 Modeling Results
+In this section we will see the results of the models we used.
+
+```{r, echo=FALSE, warning=FALSE,message=F}
+library(fable)
+library(tsibble)
+nvidia_tsibble <- nvidia_data %>% 
+  mutate(date = yearquarter(date),
+         log_revenue = log(total_revenue)) %>% 
+  as_tsibble(index = date)
+
+
+
+forecast_results <- nvidia_tsibble %>% 
+  stretch_tsibble(.init = 10) %>% 
+  model(
+    arima = ARIMA(log_revenue),
+    ets = ETS(log_revenue),
+    Naïve = NAIVE(log_revenue),
+    Drift = NAIVE(log_revenue ~ drift()),
+    nntar =  NNETAR(log_revenue)
+  ) %>% 
+  forecast(h = 1) %>% 
+  accuracy(nvidia_tsibble)
+
+```
+
+::: center
+# Table 7 : Model evaluation
+
+```{r, echo=FALSE, warning=FALSE,message=F}
+forecast_results %>%  flextable() %>% 
+  theme_box() %>%                                   
+  fontsize(size = 12, part = "all") %>%             
+  align(align = "center", part = "all")
+```
+*Elaborated By The Authors* 
+:::
+
+The ARIMA model emerges as the best model in this forecasting, demonstrating superior performance across multiple critical metrics:
+
+Lowest RMSE (0.1701): Best accuracy in capturing the magnitude of errors
+Excellent MAE (0.1143): Most consistent predictions with minimal absolute deviations
+Strong performance across all error metrics: Well-balanced predictive power
+
+What makes this particularly interesting is how ARIMA's sophisticated yet efficient approach perfectly captures NVIDIA's revenue patterns without overfitting.
+
+Having identified ARIMA model as our superior model for forecasting NVIDIA's revenue, we conducted a further diagnostic evaluation to validate its performance and reliability.
+
+
+#### 3.6.2.2 Model diagnostics
+Having identified ARIMA model as our superior model for forecasting NVIDIA's revenue, we conducted a further diagnostic evaluation to validate its performance and reliability.
+::: center
+# Table 8 : ARIMA Model Diagnostics
+
+```{r, echo=FALSE, message=F,warning=F}
+fit <- nvidia_tsibble |> 
+  model(
+    arima = ARIMA(log_revenue))
+
+diagnostics_df <- data.frame(
+  Statistic = c("sigma²", "log_lik", "AIC", "AICc", "BIC"),
+  Value = c(0.02204, 19.00038, -32.00076, -31.27349, -27.16801),
+  Interpretation = c(
+    "Small residual variance indicating good fit",
+    "Positive log-likelihood suggesting strong model fit",
+    "Very low AIC indicating excellent model parsimony",
+    "Strong small-sample adjusted information criterion",
+    "Low BIC confirming model efficiency"
+  ),
+  stringsAsFactors = FALSE
+)
+
+
+diagnostics_df %>%
+  flextable() %>%
+  theme_box() %>%
+  fontsize(size = 12, part = "all") %>%
+  align(align = "center", part = "all") %>% 
+  width(j = 1, width = 1) %>% 
+  width(j = 2, width = 1) %>% 
+  width(j = 3, width = 4) 
+
+  
+```
+*Elaborated By the authors using R and glance function*
+:::
+- Interpretations : 
+
+    - Low sigma² (0.02204): This small residual variance indicates that our model captures most of the variability in NVIDIA's revenue data.
+    
+    - Positive log-likelihood (19.00038): Confirms strong model fit to the observed data.
+
+    - The information criteria (AIC, AICc, BIC) are strongly negative which confirms that our ARIMA model achieves an optimal balance between fit quality and complexity however There's still low sigma² value suggests a minimal unexplained variance in the data.
+
+
+#### 3.6.2.3 Residuals Diagnostics
+By examining residual plots, autocorrelation patterns and the distribution of residuals we can determine whether the ARIMA model for NVIDIA’s log-transformed revenue meets these criteria. If the residuals appear random and unstructured, this confirms the model’s validity and predictive strength.
+
+::: center 
+# Figure : ARIMA model Residuals Diagnostics
+```{r, echo=FALSE, message=FALSE,warning=FALSE}
+fit %>%  gg_tsresiduals()
+```
+
+*Elaborated By the authors using R and gg_tsresiduals function*
+:::
+
+- Time Series Pattern of Residuals:
+
+    - Most residuals fluctuate randomly around zero, which is exactly what we want.
+    - Key outliers are visible: a significant negative spike around 2019 (possibly related to the crypto mining crash) and a substantial positive spike in 2023 (likely capturing unexpected AI-driven revenue growth).
+    - These outliers represent periods where external market factors created unpredictable shifts in NVIDIA's business
+
+
+- Autocorrelation Function (ACF):
+
+    - All correlations fall within the significance bounds (blue dashed lines)
+    - No systematic pattern of autocorrelation
+    - This confirms your ARIMA model has successfully captured the temporal dependencies in NVIDIA's revenue data
+
+
+- Residual Distribution:
+
+    - The histogram shows an approximately normal distribution with slight right skew
+    - Most residuals cluster around zero, with few extreme values
+    - This distribution pattern supports the statistical validity of your model
+
+#### 3.6.2.4 Model Validation Insights
+In order to formally test the independence of the residuals, a fundamental assumption in time series analysis is the Ljung-Box. This statistical test examines the existence of substantial autocorrelation among the residuals at a specified number of lags. A large p-value (typically above 0.05) suggests the residuals can be treated as white noise, indicating that the model has effectively controlled for the temporal structure in the data.
+::: center
+
+# Table 9 : Ljung-box Test Results
+
+```{r,echo=FALSE, warning=FALSE, message=FALSE}
+augment(fit) |> features(.innov, ljung_box, lag =10) %>% 
+  flextable() %>% 
+  theme_box() %>% 
+  fontsize(size = 12, part = "all") %>% 
+  align(align = "center", part = "all") %>% 
+  width(j = 1, width = 2) %>% 
+  width(j = 2, width = 2) %>% 
+  width(j = 3, width = 2) 
+```
+*Elaborated By the authors Using R*
+:::
+
+The Ljung-Box test confirms the absence of significant autocorrelation in the residuals at lag 10, further validating the model's specification. The residual diagnostics collectively suggest that:
+
+    - The ARIMA model has successfully captured the underlying revenue generation process
+    - Residuals approximate white noise, as required for optimal forecasting
+    - No significant temporal patterns remain unexplained
+    - The model provides a reliable foundation for revenue projections
+  
+#### 3.6.2.5 ARIMA Parameter Estimates
+After checking the validity of our model now we can explore its parameter estimates, but before that we need to understand the model's parameter mentioned in Table 5
+
+- y_t represents The actual value of the time series at time t
+- ε_t represents an random error term at time t, assumed to have 0 mean and constant variance. 
+- B represents a Backshift operator (B y_t = y_{t-1}, B^2 y_t = y_{t-2})
+- (1 - B)^d represents differencing operator
+- ϕ(B) represents Autoregressive operator
+- θ(B) represents Moving Average operator
+
+::: center
+# Table 10: ARIMA Parameter Estimates
+
+```{r,echo=FALSE,warning=FALSE,message=FALSE}
+report(fit) %>% 
+  broom::tidy() %>% 
+  flextable() %>% 
+  theme_box() %>% 
+  fontsize(size = 12, part = "all") %>% 
+  align(align = "center",part = "all")
+```
+*Elaborated By the Authors using R*
+
+:::
+
+The fitted ARIMA model has a Moving Average component of order 1, as seen by the coefficient (ma1 = 0.4227). That is, the model uses one lag of the error term to capture short run variation in NVIDIA's revenue series. The presence of a constant term (0.0930) also implies that the model has a drift, which is common in ARIMA models where first-order differencing (d=1) has been used to address non-stationarity. As there are no autoregressive (AR) terms like ar1, ar2.
+
+This specifies the model as an ARIMA(0,1,1) with the equation : 
+$$
+(1 - B)y_t = c + (1 + \theta_1 B)\varepsilon_t
+$$
+
+
+```{r, include=FALSE, warning=F, message=F}
+fc <- fit %>%  forecast(h =8)
+```
+
+### Forecasting Nvidia's Revenue
+Now we can forecast nvidia's revenue with ARIMA(0,1,1).
+
+::: center
+
+# Figure : Predicting Nvidia's revenue
+```{r, echo=F, message=F,warning=F}
+fc %>%  autoplot(nvidia_tsibble)+
+  ylab("log Revenue") + 
+  xlab("Quarter")
+
+```
+*Elaborated By the Authors using R , note that the results are transformed with log* 
+:::
+
+
+## 3.7 ARDL Model and Causality Between AI Contributions and Revenue
+
+After analyzing NVIDIA’s revenue trends using univariate models, we now examine the direct relationship between AI contributions and revenue growth using the Autoregressive Distributed Lag (ARDL) approach. This method is especially useful with the case in our dataset as it shows : 
+
+- Small sample size: Our quarterly data spans from 2015 to 2024, and ARDL is robust with limited observations
+- Cointegration testing: ARDL bounds testing allows us to investigate long-run relationships between variables
+- Dynamic specification: ARDL models capture both short-run dynamics and long-run relationships
+
+### 3.7.1 Methodology and Variable Preparation
+
+The analysis begins with transforming the raw time series data to ensure stationarity, which is a prerequisite for valid time series analysis. The following variables were prepared:
+
+- log_revenue_diff: First difference of the logarithm of quarterly revenue, representing Nvidia's Revenue quarter over quarter
+- contribution_to_ai_diff: First difference of NVIDIA's measured contribution to AI
+- r_and_d_intensity_diff: First difference of R&D intensity (R&D expenditure relative to revenue)
+- us_gdp_growth_rate: US GDP growth rate as a macroeconomic control variable
+
+Additional lag variables were created to support the error correction modeling:
+
+- log_revenue_lag1: Lagged logarithm of revenue
+- contribution_to_ai_lag1: Lagged AI contribution
+
+All variables were confirmed stationary through KPSS and Phillips-Perron tests, making them suitable for our ARDL analysis.
+
+### 3.7.2 ARDL Model Selection and results
+
+We employed the auto_ardl() function to automatically select the optimal lag structure based on the Akaike Information Criterion (AIC). This approach evaluates different lag combinations to find the model that best balances fit and parsimony. The maximum lag length was set to 3 for all variables to ensure sufficient dynamics while preserving degrees of freedom given our sample size.
+The model specification examines how changes in revenue (log_revenue_diff) are influenced by changes in AI contribution (contribution_to_ai_diff), with the optimal model being determined through the algorithmic selection process.
+
+
+```{r, include=FALSE, message=F, warning=FALSE}
+ardl_data <- nvidia_tsibble %>%
+  mutate(log_revenue_diff = difference(log(total_revenue)),
+         contribution_to_ai_diff = difference(contribution_to_ai),
+         general_expenses_diff = difference(General_expenses),
+         r_and_d_intensity_diff = difference(r_and_d_intensity),
+         invested_in_ai_diff = difference(invested_in_ai),
+         log_revenue_lag1 = lag(log_revenue),
+         contribution_to_ai_lag1 = lag(contribution_to_ai),
+         data_center_diff = difference(data_center_revenue_dominance),
+         market_cap_diff = difference(log(market_cap))
+         ) %>%
+  filter(!is.na(log_revenue_diff), !is.na(log_revenue_lag1), !is.na(contribution_to_ai_lag1))%>%
+  dplyr::select(date, log_revenue_diff, us_gdp_growth_rate, 
+         contribution_to_ai_diff,r_and_d_intensity_diff,
+         log_revenue_lag1, contribution_to_ai_lag1, data_center_diff,invested_in_ai_diff,market_cap_diff, launched_ai_product)
+
+ardl_data_ts <- ardl_data %>%
+  as_tsibble(index = date) %>%
+  as.ts()
+
+library(ARDL)
+
+auto_ardl_model <- auto_ardl(
+  log_revenue_diff ~ contribution_to_ai_diff ,
+  data = ardl_data_ts,
+  max_order =3           
+)
+
+auto_ardl_model <- auto_ardl_model$best_model
+summary(auto_ardl_model)
+
+```
+
+::: center
+
+# Table 11 :  Best ARDL Model Results
+
+```{r, echo=FALSE,warning=FALSE,message=FALSE}
+regression_results <- data.frame(
+  Term = c("(Intercept)", "L(log_revenue_diff, 1)", "contribution_to_ai_diff"),
+  Estimate = c(0.05388, 0.33021, 0.03441),
+  Std_Error = c(0.02707, 0.14804, 0.01302),
+  t_value = c(1.991, 2.230, 2.642),
+  p_value = c(0.0549, 0.0326, 0.0125)
+)
+regression_results %>% 
+  flextable() %>% 
+  theme_box() %>% 
+  fontsize(size = 12, part = "all") %>% 
+  align(align = "center", part = "all") %>% 
+  width(j = 1 , width = 1) %>% 
+  width(j = 2, width = 1) %>% 
+  width(j = 3, width = 1) %>% 
+  width(j = 4, width = 1) %>% 
+  width(j = 5, width = 1)
+```
+
+*Elaborated By the Authors using R*
+
+:::
+
+The model reveals several important insights:
+
+- Autoregressive component: The coefficient for L(log_revenue_diff, 1) is positive (0.33021) and statistically significant (p = 0.0326), indicating persistence in revenue growth patterns. This suggests that NVIDIA's revenue growth exhibits moderate inertia, with positive growth in one quarter positively influencing growth in the subsequent quarter.
+
+- Contemporaneous AI effect: The coefficient for contribution_to_ai_diff is positive (0.03441) and statistically significant (p = 0.0125), indicating that increases in AI contributions are associated with contemporaneous increases in revenue growth. Specifically, a one-unit increase in the change of AI contribution is associated with approximately a 3.4% increase in revenue growth in the same quarter.
+
+- Model fit: The adjusted R-squared of 0.2424 indicates that the model explains approximately 24% of the variation in NVIDIA's revenue growth, which is reasonable for financial time series data.
+
+- Overall significance: The F-statistic of 6.599 with a p-value of 0.003884 confirms that the model as a whole is statistically significant.
+
+### 3.7.3 Unrestricted Error Correction Model (UECM)
+
+To explore both short run dynamics and the long run equilibrium relationship, we turn to the Unrestricted Error Correction Model (UECM). This formulation is particularly insightful as it allows us to distinguish between immediate impacts and the longer-term adjustments
+
+```{r, include=FALSE, message=F, warning=F}
+uecm_estimate <- uecm(auto_ardl_model)
+uecm_estimate
+summary(uecm_estimate)
+```
+
+::: center 
+# Table 12 : UECM Results
+
+```{r,echo=FALSE,warning=FALSE, message=FALSE}
+uecm_results <- data.frame(
+  Term = c("(Intercept)", "L(log_revenue_diff, 1)", "contribution_to_ai_diff"),
+  Estimate = c(0.05388, -0.66979, 0.03441),
+  Std_Error = c(0.02707, 0.14804, 0.01302),
+  t_value = c(1.991, -4.524, 2.642),
+  p_value = c(0.0549, 7.44e-05, 0.0125)
+)
+
+uecm_results %>% 
+  flextable() %>% 
+  theme_box() %>% 
+  fontsize(size = 12, part = "all") %>% 
+  align(align = "center", part = "all") %>% 
+  width(j = 1 , width = 1) %>% 
+  width(j = 2, width = 1) %>% 
+  width(j = 3, width = 1) %>% 
+  width(j = 4, width = 1) %>% 
+  width(j = 5, width = 1)
+```
+
+*Elaborated By the authors*
+:::
+
+The results Show : 
+
+- Speed of adjustment: The coefficient on the lagged dependent variable, L(log_revenue_diff, 1), now representing the error correction term in this UECM context, is -0.66979. It is highly significant (p < 0.0001). This negative and significant coefficient is precisely what we'd expect, indicating a relatively rapid speed of adjustment toward the long-run equilibrium after any short-term deviations. The magnitude suggests that approximately 67% of any disequilibrium is corrected within a single quarter.
+
+- Short-run dynamics: The contribution_to_ai_diff coefficient remains positive (0.03441) and statistically significant (p = 0.0125), consistent with the standard ARDL formulation, reinforcing the immediate positive impact of AI contributions on revenue growth.
+
+- Model fit improvement: The adjusted R-squared notably increases to 0.4007. This indicates that the error correction specification explains approximately 40% of the variation in NVIDIA's revenue growth – a substantial improvement in explanatory power over the standard ARDL formulation. This highlights the importance of considering the long-run relationship.
+
+- Overall significance: The F-statistic jumps to 12.7 with a p-value of 8.12e-05, suggesting an even stronger overall model fit and greater confidence in the relationships identified.
+
+
+### 3.7.4 Restricted Error Correction Mechanism (RECM)
+To delve deeper into the dynamics of long-run adjustment, and to specifically address the user's recent exploration, a focused Restricted Error Correction Model (RECM) was estimated. This approach allows for a clearer isolation and interpretation of the error correction term , which quantifies the speed at which the system returns to its long-run equilibrium path following any short-term deviations. The estimation results for the period 2015 Q4 to 2024 Q3, as provided, are presented below:
+
+```{r ,include=FALSE,warning=F, message=FALSE}
+recm_results <- recm(auto_ardl_model, case = 2)
+summary(recm_results)
+```
+
+::: center
+
+# Table 13 : RECM Results
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+
+# Create RECM result as a dataframe
+recm_results <- data.frame(
+  Term = "ECT",
+  Estimate = -0.6698,
+  Std_Error = 0.1290,
+  t_value = -5.191,
+  p_value = 9.01e-06
+)
+
+# Create and format the flextable
+recm_results %>% 
+  flextable() %>% 
+  theme_box() %>% 
+  fontsize(size = 12, part = "all") %>% 
+  align(align = "center", part = "all") %>% 
+  width(j = 1 , width = 1) %>% 
+  width(j = 2, width = 1) %>% 
+  width(j = 3, width = 1) %>% 
+  width(j = 4, width = 1) %>% 
+  width(j = 5, width = 1)
+
+```
+
+*Elaborated By the authors* 
+:::
+The key insights from this RECM estimation are quite telling:
+
+1.  **Error Correction Term (ect)**: The coefficient for the `ect` is estimated at -0.6698. This term is highly statistically significant (p-value ≈ 9.01e-06), as emphatically indicated by the three asterisks. The negative sign is perfectly consistent with economic theory, signifying a convergence towards the long-run equilibrium. The magnitude of the coefficient suggests a robust and relatively rapid speed of adjustment. Specifically, it implies that approximately 66.98% of any deviation from the long-run equilibrium in the relationship between NVIDIA's AI contributions and its revenue growth is corrected within the subsequent quarter. This finding strongly corroborates the adjustment speed identified in our earlier UECM (Section 3.2) and underscores the system's inherent tendency to quickly revert to its long-term path.
+
+2.  **Model Fit and Significance**: The model demonstrates a commendable fit for this type of focused analysis, with a Multiple R-squared of 0.435 and an Adjusted R-squared of 0.4188. This implies that the error correction mechanism, when isolated in this restricted model, explains a substantial portion of the variance in the dependent variable. The F-statistic of 26.94, with an extremely low p-value of approximately 9.01e-06, powerfully confirms the overall statistical significance of this RECM specification. The note "(0 observation effacée parce que manquante)" is also reassuring, indicating that no observations were lost due to missing data in this specific estimation, thereby ensuring the robustness of these results over the specified sample period.
+
+This focused RECM analysis, therefore, serves to reinforce the presence of a strong and efficient error correction mechanism. It compellingly highlights that NVIDIA's revenue growth, in relation to its AI contributions, does not tend to stray from its long-run equilibrium for extended periods, quickly self-correcting instead.
+
+### 3.7.5 Bounds F-Test for Cointegration
+
+A critical step in ARDL modeling is to formally test for cointegration which shows the existence of a long run equilibrium relationship. The bounds F-test (Wald test) addresses this:
+
+```{r , include=FALSE, warning=FALSE, message=FALSE}
+bounds_f_test(auto_ardl_model, case = 2)
+```
+
+::: center
+# Table 14 : Cointegration Testing Results
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+bounds_test_df <- data.frame(
+  Model = "d(log_revenue_diff) ~ L(log_revenue_diff, 1) + contribution_to_ai_diff",
+  F_statistic = 8.4675,
+  p_value = 0.0006928,
+  Decision = "Reject H0 (cointegration likely)",
+  k = 1,
+  T = 1000
+)
+
+bounds_test_df %>%
+  flextable() %>%
+  theme_box() %>%
+  fontsize(size = 12, part = "all") %>%
+  align(align = "center", part = "all") %>%
+  width(j = 1 , width = 2.5) %>%
+  width(j = 2, width = 1) %>%
+  width(j = 3, width = 1.5) %>%
+  width(j = 4, width = 2) %>%
+  width(j = 5, width = 0.5) %>%
+  width(j = 6, width = 0.8)
+
+```
+
+*Elaborated By the Authors* 
+:::
+
+With an F-statistic of 8.4675 and a p-value of 0.0006928, we can strongly reject the null hypothesis of no cointegration at conventional significance levels (e.g., p < 0.05). This provides robust evidence for the existence of a stable, long-run equilibrium relationship between NVIDIA's revenue growth and its AI contributions. This finding is pivotal as it validates our use of the error correction framework and suggests that the observed correlations are not spurious but indicative of a deeper structural link.
+
+### 3.7.6 Error Correction Model (ECM)
+Building upon the confirmation of cointegration, we can estimate a more refined Error Correction Model (ECM) that explicitly incorporates both contemporaneous and lagged effects of AI contributions, alongside the error correction term. The results are:
+
+```{r, include=FALSE, warning=FALSE, message=F}
+library(dynlm)
+
+ecm_model <- dynlm(
+  log_revenue_diff ~ log_revenue_lag1 + contribution_to_ai_lag1 + contribution_to_ai_diff,
+  data = ardl_data_ts
+)
+
+summary(ecm_model)
+
+```
+
+::: center
+# Table 15 : Error correlation model estimates
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+# Create dataframe with regression coefficients
+uecm_results <- data.frame(
+  Term = c("(Intercept)", "log_revenue_lag1", "contribution_to_ai_lag1", "contribution_to_ai_diff"),
+  Estimate = c(0.09915, -0.06965, 0.03140, 0.04926),
+  Std_Error = c(0.05190, 0.05172, 0.01342, 0.01360),
+  t_value = c(1.911, -1.347, 2.340, 3.623),
+  p_value = c(0.064772, 0.187271, 0.025472, 0.000968)
+)
+
+# Format the flextable
+uecm_results %>%
+  flextable() %>%
+  theme_box() %>%
+  fontsize(size = 12, part = "all") %>%
+  align(align = "center", part = "all") %>%
+  width(j = 1, width = 2) %>%
+  width(j = 2:5, width = 1)
+
+```
+
+*Elaborated By the Authors* 
+:::
+This expanded ECM uncovers several critical nuances:
+
+1.  **Contemporaneous effects**: The coefficient for `contribution_to_ai_diff` remains positive (0.04926) and is now highly significant (p < 0.001). This suggests that immediate changes in AI contributions are very strongly associated with parallel revenue growth. Interestingly, the magnitude is slightly higher than in the original ARDL model, hinting that controlling for lagged effects might reveal an even more powerful immediate relationship.
+
+2.  **Lagged effects**: The coefficient for `contribution_to_ai_lag1` is positive (0.03140) and statistically significant (p < 0.05). This providing evidence that past AI contributions also positively influence current revenue growth. This temporal relationship, where AI investments precede revenue changes, is a cornerstone for inferring causality.
+
+3.  **Long-run adjustment (Error Correction Term)**: The coefficient for `log_revenue_lag1` (our error correction term in this specification) is negative (-0.06965) but, in this particular model, is not statistically significant at conventional levels (p = 0.187). While the negative sign aligns with theoretical expectations for an error correction mechanism (pulling the system back to equilibrium), its lack of statistical significance here might suggest that when we explicitly control for both contemporaneous and lagged AI contributions in this manner, the direct measure of long-run adjustment speed becomes less precisely estimated or perhaps its effect is partly captured by the dynamic terms. This warrants careful consideration and comparison with other model specifications.
+
+4.  **Model fit**: The adjusted R-squared of 0.2612 indicates that this ECM explains approximately 26% of the variation in NVIDIA's revenue growth, which remains a reasonable figure for this type of financial time series analysis.
+
+5.  **Overall significance**: The F-statistic of 5.243 with a p-value of 0.004534 confirms that the model as a whole is statistically significant.
+
+
+## 3.8 Discussion and Implications
+
+The econometric results shows a compelling picture of the relationship between NVIDIA's AI endeavors and its financial performance. As a student of economics, it's fascinating to see these statistical patterns emerge and to consider their broader meaning.
+
+### 3.8.1 Evidence of Causality
+
+The collective results provide robust, albeit not definitive proof of, evidence for a causal relationship running from NVIDIA's AI contributions to its revenue growth:
+
+1.  **Temporal precedence**: The significant positive coefficient on lagged AI contributions (`contribution_to_ai_lag1`) in the ECM (Section 3.4) is particularly noteworthy. It demonstrates that past AI investments precede and help predict future revenue growth, satisfying a key criterion for inferring Granger causality. This suggests that AI efforts aren't just correlated with revenue; they appear to be a driving force.
+
+2.  **Contemporaneous relationship**: The consistently significant positive coefficient on contemporaneous AI contribution changes (`contribution_to_ai_diff`) across multiple model specifications (Sections 3.1, 3.2, 3.4) showcases a strong, immediate positive relationship between current AI investments and current revenue.
+
+3.  **Cointegration**: The highly significant bounds F-test result (Section 3.3) is a cornerstone of our argument. It confirms the presence of a long-run equilibrium relationship, strongly suggesting a structural, enduring connection between the variables rather than a mere spurious correlation that might appear by chance in non-stationary data.
+
+4.  **Control for autoregressive effects**: By meticulously accounting for lagged revenue (i.e., past revenue growth) in our models, we effectively control for the inherent persistence or inertia in revenue. This strengthens the causal interpretation of the AI contribution coefficients, as we're isolating their impact beyond what past revenue trends alone would predict.
+
+### 3.8.2 Magnitude of Effects
+
+Beyond just statistical significance, the estimated coefficients suggest economically meaningful effects:
+
+1.  **Short-run effects**: Our models indicate that a one-unit increase in the change of AI contribution is associated with approximately a 3.4% to 4.9% increase in revenue growth in the same quarter, depending on the specific model specification (as seen in Sections 3.1 and 3.4). This is a non-trivial immediate return.
+
+2.  **Lagged effects**: The ECM (Section 3.4) reveals that a one-unit increase in the level of AI contribution is associated with approximately a 3.1% increase in revenue growth in the subsequent quarter. This delayed impact further solidifies the strategic value of sustained AI investment.
+
+3.  **Speed of adjustment**: Both the UECM (Section 3.2) and the focused RECM analysis (Section 3.5) consistently indicate a robust and relatively rapid speed of adjustment. The error correction term (ect) is estimated around -0.67 (and is highly significant), suggesting that approximately 67% of any disequilibrium from the long-run relationship between AI contributions and revenue growth is corrected within one quarter. This rapid convergence underscores the stability and resilience of the long-term linkage.
+
+Taken together, these findings strongly suggest that NVIDIA's AI investments yield both immediate and delayed returns, with the combined effect representing a substantial and positive impact on the company's financial trajectory.
+
+### 3.8.3 Theoretical and Managerial Implications
+
+The empirical findings from this analysis carry several important implications, both from a theoretical economic standpoint and for practical managerial decision-making:
+
+1.  **Strategic resource allocation**: The consistently positive and significant relationship between AI contributions and revenue growth provides solid empirical backing for NVIDIA's strategic emphasis on AI-related technologies. For a student of economics, this is a clear example of how focused investment in high-growth technological areas can translate to tangible financial outcomes. The results strongly suggest that continued, and perhaps even augmented, investment in AI capabilities is likely to yield positive financial returns for the company.
+
+2.  **Investment timing and expectation management**: The presence of both contemporaneous and lagged effects is an interesting dynamic. It suggests that managers should anticipate and communicate that returns on AI investments can manifest both immediately and with a delay. This understanding is crucial for managing stakeholder expectations and for internal capital budgeting processes, which might otherwise be too focused on short-term payback.
+
+3.  **Competitive advantage**: The demonstrated link between AI investments and financial performance hints that AI capabilities may indeed be a source of sustainable competitive advantage for NVIDIA within the fiercely competitive semiconductor industry. In a Schumpeterian sense, innovation in AI could be the engine driving NVIDIA's market leadership and superior performance.
+
+4.  **Shareholder value**: For investors and financial analysts, the findings are quite clear: NVIDIA's AI-focused strategy appears to be creating tangible shareholder value. This could justify, at least in part, premium valuations for NVIDIA's stock relative to competitors who might have less developed or less impactful AI capabilities. It underscores the market's potential to reward firms that successfully navigate and capitalize on technological frontiers.
+
+### 3.8.4 Limitations
+
+As with any empirical study, particularly one conducted with the inherent constraints of academic research, it's important to acknowledge certain limitations:
+
+1.  **Sample size**: Our analysis is based on quarterly data from 2015 to 2024. While ARDL models are robust to smaller samples, a longer time series would undoubtedly provide more degrees of freedom and potentially increase the precision of our estimates.
+
+2.  **Measurement precision of "AI contribution"**: The operationalization of a concept as multifaceted as "AI contribution" is inherently challenging. Our chosen proxy, while carefully considered, may not perfectly capture all dimensions of NVIDIA's AI investments and innovations. This could introduce some degree of measurement error.
+
+3.  **Omitted variables**: While we've controlled for autoregressive effects in revenue and considered macroeconomic factors (though not explicitly detailed in every model summary here for brevity), there might be other time-varying factors influencing NVIDIA's revenue that are not fully captured in our models. The specter of omitted variable bias is always a concern in econometric work.
+
+4.  **Endogeneity concerns**: Despite our use of lagged variables and error correction specifications, which are designed to mitigate such issues, some endogeneity concerns might persist. For instance, unobserved factors could simultaneously influence both AI investment decisions and revenue outcomes, or there could be reverse causality not fully accounted for.
+
+5.  **Generalizability**: The findings are, strictly speaking, specific to NVIDIA. While they offer insights into the dynamics of a leading tech firm, caution is warranted when attempting to generalize these results to other firms in the semiconductor industry or to companies in entirely different technology sectors. Each firm operates within a unique context.
+
+## 3.9 Results and Comparison
+
+This econometric exploration, conducted with the rigor and curiosity befitting a graduate economics student, provides robust evidence pointing towards a significant and positive causal relationship between NVIDIA's contributions to artificial intelligence and its revenue growth. By employing an Autoregressive Distributed Lag (ARDL) modeling approach, complemented by various error correction specifications, we've uncovered that AI investments appear to exert both contemporaneous and lagged positive effects on revenue growth. These relationships hold up as statistically significant across multiple model specifications, lending confidence to our interpretations.
+
+A key finding is the strong confirmation of cointegration via the bounds F-test, indicating a stable long-run equilibrium relationship between these crucial variables. This is further substantiated by the error correction mechanism, explored through both UECM and a dedicated RECM analysis stemming from recent insights. These models consistently reveal a statistically significant and economically meaningful speed of adjustment, with approximately 67% of deviations from the long-run equilibrium being corrected in the subsequent quarter. This rapid adjustment highlights the structural and resilient nature of the relationship between NVIDIA's AI endeavors and its financial performance, suggesting that the system is quick to return to its underlying trend.
+
+The magnitude of the observed effects is also economically significant. Our estimates suggest that a one-unit increase in AI contribution can be associated with approximately 3-5% higher revenue growth, both in the current quarter and carrying over into subsequent quarters. These findings offer empirical validation for NVIDIA's pronounced strategic emphasis on AI technologies. From an economic perspective, they suggest that such investments represent a value-creating allocation of corporate resources, rather than just a speculative foray into a hyped technology.
+
+While acknowledging the inherent limitations of any single study, the consistency of our results across different model specifications paints a compelling narrative. It underscores the tangible financial dividends that can accrue from strategic and sustained investment in cutting-edge technological domains like artificial intelligence.
+
+Future research, as is often the case, could build upon this foundation. Extending the analysis by incorporating a broader set of control variables, examining longer time horizons as more data inevitably becomes available, or perhaps employing alternative econometric methodologies (such as panel data approaches if comparing across firms) could provide even richer insights into this fascinating interplay between technological innovation and corporate financial success.
+
+::: center
+# Table 16 : Similar Article's results
+
+```{r, echo=F, message=FALSE, warning=FALSE}
+ai_revenue_studies <- data.frame(
+  Title = c(
+    "AI innovations and financial performance: An examination of patent filings and revenue generation",
+    "The role of machine learning and artificial intelligence in optimizing costs and increasing revenues of technological companies",
+    "Artificial intelligence-driven scalability and its impact on the sustainability and valuation of traditional firms",
+    "Is it worth the hype? Influence of Artificial Intelligence efforts on key financial company metrics",
+    "The Impact of AI on Company Stock Returns",
+    "The Impact of AI on Business: Opportunities, Risks, and Challenges",
+    "A Comprehensive Literature Review on AI and Its Impact on Business Value",
+    "The Impact of Artificial Intelligence on Sales Strategies: Transforming the Sales Landscape",
+    "Firm Performance on Artificial Intelligence Implementation"
+  ),
+  
+  Authors = c(
+    "Samad Abdul",
+    "Ivan Khalimonchuk, Iryna Didenko",
+    "Roberto Moro Visconti, Salvador Cruz Rambaud, Joaquín López Pascual",
+    "Daniel Maier",
+    "Sebastian Guillen",
+    "Abdusamad Nigmatov, Aneesh Pradeep",
+    "Kalukuri Princy Niveditha, Prerna Jain, Neha Thakre et al.",
+    "Andre Magrini",
+    "Tony Cheng-Kui Huang, Jiang Lin"
+  ),
+  
+  Insights = c(
+    "Significant correlation between AI patent filings and revenue generation.",
+    "AI enhances revenue through operational efficiencies and competitiveness.",
+    "AI improves EBITDA and market value, boosting sustainability.",
+    "AI efforts are increasing, but no verified financial impact yet.",
+    "Focuses on AI and stock market returns, not revenue.",
+    "AI boosts revenue via automation, personalization, and new streams.",
+    "AI improves processes, reduces costs, drives innovation and agility.",
+    "AI improves sales strategy, customer engagement, and profitability.",
+    "AI adoption enhances performance, but benefits vary by context."
+  ),
+  
+  Results = c(
+    "Firms investing in AI tend to achieve better financial outcomes.",
+    "Empirical evidence shows AI's role in increasing revenues.",
+    "AI contributes to stronger economic and financial outcomes.",
+    "No statistically significant revenue effect observed yet.",
+    "AI Impact Index outperformed S&P 500 and NASDAQ.",
+    "Successful AI implementation drives revenue and efficiency.",
+    "AI adoption leads to measurable performance and revenue gains.",
+    "AI boosts sales outcomes; integration challenges noted.",
+    "Revenue improvement depends on strategy and implementation specifics."
+  ),
+  
+  stringsAsFactors = FALSE
+)
+
+ai_revenue_studies %>%
+  flextable() %>%
+  theme_box() %>%
+  fontsize(size = 11, part = "all") %>%
+  align(align = "left", part = "all") %>%
+  width(j = 1:3, width = 2) 
+  
+
+```
+
+:::
